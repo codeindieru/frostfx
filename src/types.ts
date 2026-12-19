@@ -36,15 +36,23 @@ export type SnowflakeType = 'circle' | 'flake';
  * Settings for the snow particle system
  */
 export interface SnowOptions {
+  /** Optional deterministic layout for recordings and tests. */
+  seed?: number;
+  /** Repeat the exact field every lifetime seconds. */
+  loop?: boolean;
+  /** Number of canvas pixels per CSS pixel, for high DPI canvases. */
+  pixelRatio?: number;
+  /** Soften the nearest particles. */
+  depthOfField?: boolean;
   /** Number of particles in the system */
   particleCount: number;
   /** Gravity effect */
   gravity: number;
-  /** Wind force */
+  /** Signed wind strength. Positive blows to the right. */
   wind: number;
   /** Particle lifetime (seconds) */
   lifetime: number;
-  /** Base particle size */
+  /** Shorthand for an upper size limit if no explicit range is given */
   size: number;
   /** Minimum particle size */
   minSize: number;
@@ -84,4 +92,4 @@ export interface IParticleSystem {
    * Resets the particle system (removes all existing particles)
    */
   reset(): void;
-} 
+}
