@@ -1,0 +1,74 @@
+:root {
+  color-scheme: dark;
+  --ice: #98e4ff;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #e8f4ff;
+  background: #080f1c;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+main { width: min(1120px, 94%); margin: 0 auto 2rem }
+header, h1, .toolbar, .presets, .actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+}
+header { padding: clamp(14px, 3vw, 36px) 2px }
+h1 { margin: 0; font-size: 1.65rem; letter-spacing: -.05em }
+svg, a:hover { color: var(--ice) }
+a { color: #b6cadd; text-decoration: none; font-weight: 500 }
+#scene {
+  position: relative;
+  aspect-ratio: 12 / 5;
+  background: #102037;
+  border-radius: 20px;
+  overflow: hidden;
+}
+img, canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+img { object-fit: cover; object-position: 68% 50% }
+canvas { pointer-events: none }
+section { padding: 1.3rem .1rem }
+.presets { background: #142236; border-radius: 14px; padding: 4px; gap: 2px }
+button {
+  background: transparent;
+  cursor: pointer;
+  border: 0;
+  color: #b0c6de;
+  font: 600 .92rem/1.5 system-ui, sans-serif;
+  padding: .65rem 1.15rem;
+  border-radius: 10px;
+}
+button:hover { color: white; background: #25364e }
+.presets [aria-pressed=true] { color: #0c2333; background: var(--ice) }
+.actions button { border: 1px solid #2a405a }
+#background[aria-pressed=true] { color: var(--ice) }
+#background::before {
+  display: inline-block;
+  content: '';
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  margin: 0 .5rem .1rem 0;
+  background: #657587;
+}
+#background[aria-pressed=true]::before { background: currentColor }
+#play { min-width: 6rem }
+.sliders {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem 2.4rem;
+  border-top: 1px solid #1c2a3d;
+  margin-top: 1.4rem;
+  padding-top: 1.4rem;
+}
+label { min-width: 0; font-weight: 500; font-size: .94rem }
+output { color: var(--ice); float: right; font-variant-numeric: tabular-nums }
+input { width: 100%; margin: .7rem 0 0; accent-color: var(--ice); cursor: pointer }
+@media (max-width: 680px) {
+  #scene { aspect-ratio: 1.22 }
+  .toolbar { flex-direction: column; align-items: stretch }
+  .actions, .presets { justify-content: center }
+  button { flex: 1; padding-inline: .5rem }
+  .sliders { grid-template-columns: repeat(2, 1fr); gap: 1rem 1.4rem }
+}
