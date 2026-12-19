@@ -1,71 +1,36 @@
-/**
- * Constants used in FrostFX
- * @packageDocumentation
- */
+import type { SnowOptions } from './types.js';
 
-import { SnowflakeType } from './types';
-
-/**
- * Default values for the snow particle system
- */
-export const DEFAULT_SNOW_OPTIONS = {
-  particleCount: 150,
+export const DEFAULT_SNOW_OPTIONS: SnowOptions = {
+  particleCount: 360,
   gravity: 0.1,
-  wind: 0.05,
-  lifetime: 8,
-  size: 4,
-  minSize: 1,
+  wind: 0.08,
+  lifetime: 12,
+  size: 5,
+  minSize: 0.55,
   maxSize: 5,
   speed: 1,
-  colors: ['#ffffff', '#f0f0f0', '#e8e8e8'],
-  snowflakeTypes: ['circle', 'flake'] as Array<SnowflakeType>,
-  blizzardMode: false
+  colors: ['#ffffff', '#f3f9ff', '#e4f2ff'],
+  snowflakeTypes: ['circle', 'flake'],
+  blizzardMode: false,
+  depthOfField: true,
 };
 
-/**
- * Preset configurations for different types of snow
- */
 export const SNOW_PRESETS = {
   light: {
-    particleCount: 100,
-    gravity: 0.05,
-    wind: 0.02,
-    lifetime: 10,
-    minSize: 1,
-    maxSize: 3,
-    speed: 0.7,
-    colors: ['#ffffff', '#f0f0f0', '#e8e8e8'],
-    snowflakeTypes: ['circle'] as Array<SnowflakeType>,
-    blizzardMode: false
+    ...DEFAULT_SNOW_OPTIONS,
+    particleCount: 155, speed: 0.68, wind: 0.025, size: 3.2, maxSize: 3.2,
+    snowflakeTypes: ['circle'],
   },
-  regular: {
-    particleCount: 150,
-    gravity: 0.1,
-    wind: 0.05,
-    lifetime: 8,
-    minSize: 1,
-    maxSize: 5,
-    speed: 1,
-    colors: ['#ffffff', '#f0f0f0', '#e8e8e8'],
-    snowflakeTypes: ['circle', 'flake'] as Array<SnowflakeType>,
-    blizzardMode: false
-  },
+  regular: { ...DEFAULT_SNOW_OPTIONS },
   blizzard: {
-    particleCount: 300,
-    gravity: 0.15,
-    wind: 0.2,
-    lifetime: 5,
-    minSize: 1,
-    maxSize: 4,
-    speed: 2,
-    colors: ['#ffffff', '#f0f0f0'],
-    snowflakeTypes: ['circle', 'flake'] as Array<SnowflakeType>,
-    blizzardMode: true
-  }
-};
+    ...DEFAULT_SNOW_OPTIONS,
+    particleCount: 780, speed: 1.65, wind: 0.42, size: 4, maxSize: 4,
+    blizzardMode: true,
+  },
+} satisfies Record<string, SnowOptions>;
 
 /**
- * Constants for snow physics configuration
+ * @deprecated Legacy per-frame constants kept for existing imports.
  */
 export const SNOW_PHYSICS = {
   WIND_CHANGE_RATE: 0.02,
@@ -75,4 +40,4 @@ export const SNOW_PHYSICS = {
   ROTATION_SPEED: 0.01,
   WAVE_AMPLITUDE: 0.1,
   WAVE_FREQUENCY: 0.01
-}; 
+};
